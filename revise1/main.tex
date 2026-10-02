@@ -1,0 +1,473 @@
+%! TeX program = xelatex
+\documentclass[referee]{raa}
+
+\special{papersize=210mm,297mm}
+\usepackage{graphicx,times}
+\usepackage{natbib}
+\usepackage{amssymb,amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage[colorlinks=true,
+            linkcolor=blue,
+            citecolor=blue,
+            urlcolor=blue]{hyperref}
+
+\bibpunct{(}{)}{;}{a}{}{,}
+
+\begin{document}
+
+\title{GOTTA Prototype: Known-Asteroid Extraction and Statistical Performance Evaluation}
+
+\volnopage{Vol.0 (20xx) No.0, 000--000}
+\setcounter{page}{1}
+
+\author{
+Yun-Ao Xiao\inst{1,2}
+\and Hu Zou\inst{1,2,*}
+\and Jian Gao\inst{3,4}
+\and Feiyang Tian\inst{3,4}
+\and Zhaoxing Liu\inst{3,4}
+\and Jingyi Zhang\inst{1}
+\and Shuai Feng\inst{5}
+\and Bo Zhang\inst{5}
+\and Yuyi Zhuang\inst{3,4}
+\and Hongrui Gu\inst{1,2}
+\and Wenyuan Cui\inst{6}
+\and Xunhao Chen\inst{1,2}
+\and Pengliang Du\inst{1}
+\and Dongwei Fan\inst{1,7}
+\and Zhou Fan\inst{1}
+\and Liang Ge\inst{1,4}
+\and Min He\inst{1}
+\and Shaoming Hu\inst{5}
+\and Yang Huang\inst{2,1}
+\and Junjie Jin\inst{1}
+\and Jifeng Liu\inst{8,2}
+\and Niu Li\inst{1}
+\and Wenxiong Li\inst{1}
+\and Zhengyang Li\inst{9,10}
+\and Haiyang Mu\inst{1}
+\and Linying Mi\inst{1,2,7}
+\and Yiming Mao\inst{2,1}
+\and Yongna Mao\inst{1,2}
+\and Jianfeng Tian\inst{1}
+\and Beichuan Wang\inst{2,1}
+\and Cunshi Wang\inst{2,1}
+\and Hong Wu\inst{1,2}
+\and Zheng Wang\inst{1}
+\and Kai Xiao\inst{2}
+\and Jie Zheng\inst{1}
+\and Jinhang Zou\inst{1}
+\and The GOTTA Collaboration
+}
+
+\institute{
+National Astronomical Observatories, Chinese Academy of Sciences, Beijing 100101, China; $^*$Corresponding author: {\it zouhu@nao.cas.cn}\\
+\and
+School of Astronomy and Space Science, University of Chinese Academy of Sciences, Beijing 100049, China\\
+\and
+School of Physics and Astronomy, Beijing Normal University, Beijing 100875, China\\
+\and
+Institute of Frontier Sciences in Astronomy and Astrophysics, Beijing Normal University, Beijing 100875, China\\
+\and
+Shandong Key Laboratory of Space Environment and Exploration Technology, School of Space Science and Technology, Institute of Space Sciences, Shandong University, Weihai, Shandong, 264209, China\\
+\and
+Department of Physics, Hebei Normal University, Shijiazhuang 050024, China\\
+\and
+National Astronomical Data Center, Beijing 100101, China\\
+\and
+New Cornerstone Science Laboratory, National Astronomical Observatories, Chinese Academy of Sciences, Beijing 100012, China\\
+\and
+Nanjing Institute of Astronomical Optics \& Technology, Chinese Academy of Sciences, Nanjing 211135, China\\
+\and
+University of Chinese Academy of Sciences, Nanjing 211135, China\\
+\vs\no
+{\small Received 20xx month day; accepted 20xx month day}
+}
+
+\abstract{
+The GOTTA Prototype is a pathfinder for the full Global Open Transient Telescope Array (GOTTA). Its repeated survey naturally contains numerous detections of Solar System small bodies and provides an opportunity to validate moving-object processing before the full array is deployed. We present a known-asteroid recovery workflow for GOTTA Prototype photometric catalogs and use cataloged minor planets as a controlled sample to evaluate the Prototype performance. Applying this workflow to the 2025 January--June observed data yields 56,230 detections of 16,053 unique known asteroids over 73 nights, including 77 near-Earth objects (NEOs) and 19 potentially hazardous asteroids (PHAs). The recovered sample is dominated by main-belt asteroids (MBAs) with a median solar elongation of 90.16 deg and a median sky-plane rate of 29.28 arcsec h\(^{-1}\). The positional residual has an RMS of 0.36 arcsec, demonstrating that the calibrated catalogs support sub-arcsecond known-object association. As a pilot light-curve analysis, selected GOTTA Prototype detections are combined with auxiliary observations from the Xinglong 60/90 cm Schmidt Telescope, yielding 12 reliable rotation-period measurements and 12 additional tentative candidates requiring follow-up. These results validate the basic moving-object workflow of the GOTTA Prototype and provide a reference for future known-object recovery, astrometric reporting, NEO follow-up, and asteroid light-curve analysis with the full GOTTA array.
+\keywords{surveys --- minor planets, asteroids: general --- techniques: photometric --- methods: data analysis}
+}
+
+\authorrunning{Xiao et al.}
+\titlerunning{GOTTA Prototype Known Asteroids}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Near-Earth objects (NEOs) and potentially hazardous asteroids (PHAs) have long motivated systematic searches for small bodies in the Solar System. The Spaceguard Survey emphasized that the first step toward mitigating impact hazards is a comprehensive search for Earth-crossing asteroids and comets, followed by reliable orbit determination and long-term tracking \citep{Morrison1992}. During the past three decades, wide-field imaging surveys have transformed this task from targeted searches into survey-scale operations. Programs such as Spacewatch, LINEAR, the Catalina Sky Survey, Pan-STARRS, and ATLAS have greatly expanded the inventory of cataloged minor planets and have established the basic observing and processing framework for modern moving-object surveys \citep[e.g.][]{Stokes2000,Larsen2007,Drake2009,Denneau2013,Tonry2018}.
+
+Moving-object science in time-domain surveys depends not only on single-exposure depth, but also on cadence, sky coverage, astrometric precision, and the ability to associate detections across time. A discovery-oriented pipeline generally starts from transient or non-stationary detections, forms same-night tracklets, and links tracklets obtained on different nights to determine preliminary orbits \citep{Kubica2007,Denneau2013,Veres2017}. The same data stream also supports attribution and precovery of known objects, which are essential for orbit refinement, survey validation, and physical characterization. For a Prototype survey, known-object recovery is a necessary step before a full discovery pipeline is deployed. Because the positions of cataloged asteroids can be predicted independently, their recovery provides a direct test of the astrometric solution, timing accuracy, source extraction, photometric behavior, and catalog association procedure under real observing conditions.
+
+Existing and forthcoming Solar System surveys emphasize different combinations of depth, cadence, sky coverage, and wavelength. ATLAS provides high-cadence all-sky monitoring for rapidly varying sources and hazardous near-Earth objects \citep{Tonry2018}, ZTF combines a large instantaneous field of view with near-real-time alert production \citep{Bellm2019,Patterson2019}, the Rubin Observatory Legacy Survey of Space and Time will deliver much deeper multi-epoch optical imaging \citep{Ivezic2019,Jones2018,Schwamb2023}, and NEO Surveyor will search for near-Earth objects in the infrared from space \citep{Mainzer2023}. These facilities illustrate that no single survey parameter defines moving-object performance: depth determines the accessible size and distance range, cadence controls tracklet and light-curve sampling, sky coverage sets the available population, and wavelength affects both detectability and physical interpretation. Repeated photometry from time-domain surveys can also support asteroid rotation-period measurements when the temporal coverage is sufficient, although robust physical characterization generally requires denser and better controlled light-curve sampling \citep{Kaasalainen2001a,Kaasalainen2001b,Warner2009}.
+
+The Global Open Transient Telescope Array (GOTTA, also known as SiTian) program is designed to provide high-cadence, wide-field optical monitoring with a distributed array of telescopes \citep{Liu2021}. Its pathfinder, the Mini-SiTian Array at Xinglong Observatory, has already demonstrated the scientific value of high-cadence, multi-band observations for time-domain astronomy and has provided operational experience for the full GOTTA system \citep{Huang2025MiniSitian,Han2025MiniSitianWhitePaper}. Mini-SiTian observations have also been used to develop asteroid photometry and period-analysis tools: \citet{LiuZhaoxing2025AsteroidLC} derived rotation periods for 22 asteroids, including 14 objects without periods listed in the Asteroid Lightcurve Data Exchange Format database (ALCDEF)\footnote{\url{https://alcdef.org/}}, and showed that high-cadence pathfinder data can support asteroid light-curve studies when the sampling is sufficiently dense. These results motivate the development of a corresponding known-object association and validation workflow for the GOTTA Prototype.
+
+The GOTTA Prototype extends this pathfinder context to a larger-aperture wide-field system. It provides a testbed for applying known-object recovery to real survey catalogs, for linking calibrated source detections with external small-body ephemerides, and for evaluating the observing constraints that affect small-body work in routine Prototype operations. The performance evaluation in this paper is therefore a catalog-level assessment of known-object association in the GOTTA Prototype data set. It is not a measurement of discovery completeness, population completeness, or the final detection efficiency of the full GOTTA array. Instead, it focuses on accepted known-object associations and on the practical observing lessons from the Prototype stage, including sky-position coverage, solar-elongation distribution, angular-rate coverage, repeated visits, and the limitations imposed by sparse survey sampling.
+
+In this paper we present a known-object association workflow for GOTTA Prototype photometric catalogs. We use cataloged minor planets as a controlled sample to validate the end-to-end association between survey catalogs and known-object ephemerides. This approach allows us to evaluate astrometric residuals, photometric measurement behavior, angular-rate coverage, orbital-class distribution, and repeated-observation statistics for accepted associations in the Prototype data set. We also include a pilot light-curve analysis using auxiliary Xinglong 60/90 cm Schmidt observations to demonstrate how the recovered known-object catalog can feed into an asteroid period-search workflow. The light-curve component is treated as a downstream validation example rather than a complete rotational-period survey.
+
+The paper is organized as follows. Section~\ref{sec:data} describes the GOTTA Prototype data and the recovered known-asteroid sample. Section~\ref{sec:method} presents the known-object association workflow and the period-analysis method used for the light-curve demonstration. Section~\ref{sec:results} analyzes the recovered sample, evaluates the catalog-level association performance, and presents the pilot light-curve results with auxiliary Xinglong Schmidt observations. Section~\ref{sec:discussion} discusses the implications for future GOTTA moving-object processing and summarizes the Prototype-stage observing lessons and conclusions.
+
+\section{Observations and Catalog Data}
+\label{sec:data}
+
+\subsection{GOTTA Prototype Survey Data}
+
+The observations analyzed in this work were obtained with the GOTTA Prototype equipped with a 2 $\times$ 2 CMOS camera from January to June 2025. The Prototype is a 1 m-class wide-field Ring Schmidt system located at Xinglong Observatory and was operated during this stage with a single Sloan Digital Sky Survey (SDSS)-like $g$ filter. The optical design, detector layout, and observing configuration are described in detail by \cite{LiZhengyangInPrep}. 
+
+This work uses calibrated source catalogs produced by the GOTTA Prototype basic data reduction pipeline. That pipeline performs calibration-frame construction, image preprocessing, astrometric calibration, photometric calibration, and source extraction, as described by \cite{LiNiuInPrep}. The astrometric solution is tied to Gaia DR3 \citep{Gaia2023}, and the photometric catalog provides source positions, aperture photometry, Kron-like photometry, point-spread-function (PSF) photometry, photometric uncertainties, and quality flags for each exposure.
+
+For the photometric analysis we use the aperture magnitude corresponding to the optimal aperture defined by the basic GOTTA photometric pipeline. In that pipeline, aperture photometry is measured in a series of circular apertures, and the optimal aperture is determined from the signal-to-noise ratio of stellar sources as a function of aperture radius. A larger reference aperture is used for aperture correction so that the cataloged aperture magnitudes are placed on a consistent photometric scale. We therefore do not re-derive an asteroid-specific optimal aperture in this work. Instead, we use the pipeline-defined optimal aperture as a homogeneous measurement for the recovered asteroid sample and denote the corresponding magnitude as \(g_{\rm aper}\). This choice provides a more homogeneous statistic than Kron-like photometry for the population-level analysis presented here. Kron apertures are adaptive and can respond differently to background noise, faint-source segmentation, and possible source elongation, whereas the adopted aperture magnitude provides a uniform measurement across the sample. Kron photometry is retained in the catalog for comparison, but it is not used as the primary quantity in the magnitude, uncertainty, and astrometric-residual diagnostics below.
+
+The companion reduction analysis shows that the calibrated catalogs are sufficiently accurate for the sub-arcsecond source associations required in this work. Stellar astrometric residuals (30$-$40 mas) are much smaller than the matching scale used here, and the bright-star photometric calibration reaches a precision of about 0.015 mag (1.5\%) under typical conditions. Asteroid detections are generally fainter than the stars used for calibration and may be affected by motion during the exposure. Their observed-minus-predicted residuals and brightness diagnostics therefore include additional contributions from centroiding uncertainty, ephemeris uncertainty, timing uncertainty, possible trailing, color terms, phase behavior, and rotational variability.
+
+\subsection{Recovered Known-Asteroid Sample}
+
+The recovered sample consists of accepted associations between predicted positions of cataloged asteroids and calibrated GOTTA Prototype source detections. Each association records the measured source position and photometry, the predicted ephemeris, the observing epoch, and auxiliary orbital and observing-geometry quantities. The size and temporal coverage of the final sample are summarized in Table~\ref{tab:summary}. It is dominated by main-belt asteroids (MBAs), with smaller contributions from Mars-crossing asteroids, Jupiter Trojans, NEOs, and PHAs. A subset of objects with repeated detections is used in the pilot period analysis described in Sections~\ref{sec:method_lightcurve} and \ref{sec:period_results}.
+
+Figure~\ref{fig:example_image} illustrates the wide-field nature of the GOTTA Prototype asteroid recovery. In a single exposure obtained on the night of 2025 February 4, the pipeline recovers 31 cataloged asteroids within the field. The full-frame view shows the spatial distribution of the recovered objects, while the cutouts show several individual detections used by the catalog-association procedure. This figure is intended as an illustration of the single-exposure recovery capability; all statistical results below are derived from the full recovered sample.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/sitian_pilot_asteroid_statistics.pdf}
+\caption{Example of known-asteroid recovery in a single GOTTA Prototype exposure obtained on the night of 2025 February 4. The left panel shows the wide-field image, with all 31 recovered cataloged asteroids marked by cyan crosses and four representative detections highlighted with colored markers and object names. The right panels show cutouts for the four highlighted detections. Colored crosses mark the associated catalog positions.}
+\label{fig:example_image}
+\end{figure}
+
+\section{Methods}
+\label{sec:method}
+
+\subsection{Known-Object Association Strategy}
+
+The known-object association step identifies detections of cataloged asteroids in the calibrated GOTTA Prototype source catalogs. For each exposure, the pipeline reads the calibrated photometric catalog and the corresponding fits header. The WCS solution is used to determine the sky footprint of the CMOS, while the exposure midpoint is computed from the start time and exposure duration. Known-asteroid candidates are predicted for the corresponding epoch and for the Xinglong observer location. Objects outside the CMOS footprint are removed before cross-matching. To keep the nightly candidate list computationally efficient without making a sharp detection claim, predictions fainter than the stellar single-exposure limiting magnitude by more than 2.5 mag are discarded at this stage. The ephemeris magnitude is then retained as a brightness diagnostic. The remaining predictions are associated with catalog detections using an angular nearest-neighbor criterion. Likely stationary-source contaminants are rejected with a Gaia DR3 cross-check. The recovered detections are then merged with source photometry and augmented with orbit and observing-geometry quantities from the local ephemeris calculation and small-body catalog metadata.
+
+The statistics presented in this paper are produced by applying the association workflow to the accumulated Prototype data set in batch mode. In parallel, we have also implemented a single-night processing version for future survey operations. The two modes share the same core steps---ephemeris prediction, footprint filtering, catalog association, Gaia-based stationary-source rejection, and small-body augmentation---but differ in their execution granularity. The batch mode is used here to obtain homogeneous statistics over the full data set, whereas the single-night mode is designed to produce nightly known-object products during routine operations, including Astrometry Data Exchange Standard Pipe-Separated-Values (ADES PSV) files for selected same-night tracklets. Figure~\ref{fig:flowchart} illustrates this single-night implementation.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics{figures/flowchart.pdf}
+\caption{Single-night workflow of the known-asteroid processing system.}
+\label{fig:flowchart}
+\end{figure*}
+
+\subsection{Ephemeris Prediction and Footprint Filtering}
+
+For each cataloged asteroid, the ephemeris calculation starts from osculating orbital elements provided by a minor-planet orbital-element catalog, such as the Lowell Observatory astorb database\footnote{\url{https://asteroid.lowell.edu/main/astorb/}} or the standard Minor Planet Center\footnote{\url{https://minorplanetcenter.net/}} (MPC) small-body orbit records. The elements specify the heliocentric orbit at a reference epoch. In this work, ephemerides are generated with the \texttt{Aleph} package\footnote{\url{https://github.com/josepenaz/ephs}}, which reads MPCORB or astorb-style orbital catalogs and supports a fast two-body screening step followed by \textit{n}-body integrations for the final candidate positions. The two-body query is used only to select possible asteroids near the field, while the final predicted positions used for catalog association include perturbations from the major Solar System bodies and are evaluated at the exposure midpoint.
+
+The exposure midpoint is computed from the start time and exposure duration because even modest sky-plane motion can produce measurable offsets if the start time is used instead. The CMOS footprint is computed directly from the WCS of each calibrated catalog. The CMOS corners are projected from pixel coordinates to the sky, the initial sky-coordinate search radius is set by the maximum distance between the field center and the projected corners with an additional padding term, and the predicted positions are then transformed back to CMOS pixel coordinates. Only candidates falling within the valid pixel range are retained for catalog matching.
+
+For cataloged asteroids over the time span considered here, the ephemeris accuracy is expected to be sufficient for arcsecond-level association with the calibrated GOTTA Prototype source catalogs. The observed-minus-predicted residuals in Section~\ref{sec:results} provide an empirical end-to-end check for the recovered sample. These residuals, however, include not only ephemeris error but also WCS, centroiding, timing, and matching contributions, so they should be interpreted as association-level diagnostics rather than as an independent ephemeris-accuracy test.
+
+\subsection{Catalog Matching and Small-Body Augmentation}
+
+The filtered predictions are then associated with the GOTTA Prototype source catalog. For each predicted position, the nearest catalog source is identified within a matching radius of 1 arcsec. The effect of ephemeris precision on this step depends on the orbit quality of the cataloged object. For the well-observed MBAs that dominate the sample, MPCORB- or astorb-style ephemerides are sufficiently accurate that the match success is usually limited by source detection, centroiding, WCS quality, and the 1 arcsec catalog-association radius rather than by orbit prediction. For objects with shorter arcs, larger sky-plane rates, or poorer orbital constraints, the ephemeris uncertainty can be a non-negligible part of the error budget.
+
+A Gaia-based stationary-source mask is applied after the asteroid-source association. A predicted asteroid position may occasionally fall close to a field star, in which case the nearest-neighbor source in the GOTTA Prototype catalog can be the stationary star rather than the moving object. To suppress this contamination, every accepted asteroid-source association is cross-matched with Gaia DR3 \citep{Gaia2023}. If the same GOTTA Prototype source is also matched to a Gaia source within 1 arcsec, the association is rejected from the asteroid sample. This criterion is intentionally strict and prioritizes sample purity; it may reject real asteroid detections that are blended with, or pass very close to, a Gaia source.
+
+For each accepted association, the photometrically measured parameters are merged with the predicted ephemeris. The photometric measurements include aperture magnitudes and their uncertainties; Kron-like measurements are retained for comparison but are not used as the primary photometric statistic in the final analysis. After catalog association, the accepted detections are augmented in the local pipeline. Object identifiers, absolute magnitudes, and dynamical-class metadata are read from MPCORB- and astorb-style small-body catalogs when available. Observer-dependent quantities, including heliocentric distance, topocentric distance, solar elongation, phase angle, and sky-plane rate, are computed at the same mid-exposure epoch and Xinglong topocentric location used for the matching ephemeris. In the single-night operational workflow, objects recovered at least three times in one night are selected for ADES PSV generation and MPC submission.
+
+\subsection{Light-Curve Period Analysis}
+\label{sec:method_lightcurve}
+
+Asteroid light curves are an important downstream product of moving-object survey processing because they constrain rotation periods, amplitudes, and basic shape and spin-state information. The known-object recovery workflow provides the object identities, observing epochs, and calibrated photometry required to construct asteroid time series. However, the GOTTA Prototype sampling alone is too sparse for robust period determination for most recovered objects. We therefore use a selected set of auxiliary observations from the Xinglong 60/90 cm Schmidt Telescope to test the period-search component of the pipeline. The Schmidt images are reduced with the same basic photometric pipeline framework as the GOTTA Prototype \citep{LiNiuInPrep}, so the two data sets provide compatible source catalogs for this pilot validation.
+
+For each selected target, light curves are constructed from the available GOTTA Prototype and Xinglong Schmidt measurements. The auxiliary Schmidt data provide most of the dense temporal sampling for the selected targets, while the GOTTA Prototype detections supply object identities, survey-time photometry, and additional epochs from the wide-field catalog. Aperture, PSF, and Kron-like photometry are processed separately as independent checks. Measurements with missing values or obvious outliers are removed. The present validation sample is still limited in temporal coverage: most targets have less than 10 hr of effective coverage. We therefore adopt a pragmatic minimum-count criterion, requiring at least 60 valid photometric points, and do not impose an additional phase-coverage or period-coverage cut.
+
+Candidate periods are searched using the Lomb--Scargle periodogram (LS) for unevenly sampled time series \citep{Lomb1976,Scargle1982} and Phase Dispersion Minimization (PDM) as a less sinusoid-dependent check for asteroid light curves \citep{Stellingwerf1978}. The pipeline also retains a fast Fourier transform (FFT) diagnostic of an interpolated light curve for consistency with earlier outputs, but this diagnostic is assigned low weight because interpolation of non-uniform asteroid sampling can introduce window-function and alias artifacts. In the present short-arc data set, the final choice is therefore driven mainly by refined fits at \(P\) and \(2P\): a robust solution should converge to the same physical rotation period or to a clear harmonic relation, whereas contradictory \(P\) and \(2P\) fits are treated as evidence for an ambiguous alias.
+
+Because many asteroid light curves are double peaked, the strongest photometric period can correspond to half of the physical rotation period. We therefore test both the initial candidate \(P\) and its double-period interpretation \(2P\). The adopted rotation period is selected from the consistency of the refined \(P\) and \(2P\) solutions, the fit residuals, and the visual coherence of the folded light curve. Phase folding and peak counting are used only as inspection tools; by themselves they are not treated as decisive evidence for these short and non-uniformly sampled sequences.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Recovered Sample, Orbital Populations, and Observing Geometry}
+
+The overall recovered-sample statistics are summarized in Table~\ref{tab:summary}. The sample contains more than \(5\times10^4\) accepted associations and is large enough to characterize the dominant orbital populations recovered by the survey and to examine how the association residuals depend on brightness and apparent motion.
+
+\input{tables/overall_statistics.tex}
+
+The orbit-class composition and fractions are shown in Table~\ref{tab:orbit_class}. MBAs account for 51,058 detections and 14,674 unique objects. Outer MBAs, Jupiter Trojans, inner MBAs, and Mars-crossing asteroids make up most of the remaining sample. Classes with only a few detections are grouped as Other/unclassified. The NEO classes are represented by Amor, Apollo, and Aten objects. The dominance of MBAs is expected because the survey footprint and limiting depth preferentially sample objects near ordinary main-belt opposition geometries. The smaller NEO subsets should therefore be viewed as validation samples for the recovery path rather than as indicators of discovery performance.
+
+\input{tables/orbit_class_statistics.tex}
+
+The recovered detections are concentrated in the surveyed sky regions available during the Prototype pilot survey, reflecting the combination of the survey footprint, seasonal visibility, and the instantaneous distribution of known minor planets. The orbital distribution confirms that the sample is dominated by main-belt objects, with smaller contributions from inner and outer MBAs, Jupiter Trojans, Mars-crossers, and NEOs. These distributions are shown in Figures~\ref{fig:sky_distribution} and \ref{fig:orbit_distribution}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/gotta_ecliptic_healpix_nside64.pdf}
+\caption{Sky distribution of recovered known asteroids at the observed time in ecliptic coordinates. The orange curve marks the celestial equator.}
+\label{fig:sky_distribution}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/asteroid_orbits.pdf}
+\caption{Orbital-element distribution of the recovered known-asteroid sample. The dashed curve in the semi-major-axis--eccentricity panel marks perihelion distance $q=1.3$ AU, a conventional boundary for NEOs.}
+\label{fig:orbit_distribution}
+\end{figure}
+
+The corresponding observing geometry is summarized in Figure~\ref{fig:geometry_distribution}. The median heliocentric distance is 2.58 AU, the median topocentric distance is 1.84 AU, and the median solar elongation is 90.16 deg. These values are consistent with a sample dominated by ordinary MBA observing geometries and explain why the main angular-rate distribution is relatively narrow. Although the sample is dominated by MBAs, the recovered NEO/PHA subset provides a useful stress test because these objects tend to have higher apparent rates and more variable observing geometry. The NEO subset contains 259 detections of 77 unique objects, with median \(g_{\rm aper}=17.53\) magnitude, median angular rate \(111.64\) arcsec h$^{-1}$, and median residual separation 0.23 arcsec. The PHA subset contains 53 detections of 19 unique objects, with median \(g_{\rm aper}=17.66\) magnitude, median angular rate \(132.42\) arcsec h$^{-1}$, and median residual separation 0.21 arcsec. These small subsets are not large enough for a formal population-level performance assessment, but they show that the current association procedure can still recover a small number of higher angular rate Solar System targets under the present survey strategy.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/motion_geometry.pdf}
+\caption{Observing-geometry diagnostics for recovered known asteroids with successful geometry augmentation. The panels show sky-plane angular rate, solar elongation, heliocentric distance, and topocentric distance. Dashed vertical lines mark the median values, which are listed in the legends.}
+\label{fig:geometry_distribution}
+\end{figure}
+
+\subsection{Photometric and Astrometric Properties}
+
+Figure~\ref{fig:phot} summarizes the aperture-photometry diagnostics. Most recovered asteroids are concentrated near the faint end of the single-exposure catalog. The lower-right panel compares the measured GOTTA Prototype aperture magnitude with the predicted ephemeris magnitude through \(\Delta m = g_{\rm aper}-m_{\rm eph}\). The distribution is centered within about one magnitude for the bulk of the sample, indicating that the ephemeris magnitude is a useful brightness diagnostic. The remaining scatter is expected because \(m_{\rm eph}\) is not a calibrated GOTTA Prototype \(g\)-band reference and can be affected by asteroid color, phase behavior, rotational modulation, activity, and uncertainties in the absolute magnitude.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/photometric_statistics.pdf}
+\caption{Aperture-photometry diagnostics for recovered known asteroids. The panels show the adopted aperture magnitude distribution, the aperture S/N proxy, the magnitude uncertainty as a function of \(g_{\rm aper}\), and the difference between the measured aperture magnitude and the predicted ephemeris magnitude.}
+\label{fig:phot}
+\end{figure}
+
+Figure~\ref{fig:astro} summarizes the astrometric residual distributions and their dependence on \(g_{\rm aper}\). The astrometric residual distribution is strongly concentrated below the adopted matching scale, with a median separation of 0.22 arcsec. The two-dimensional RMS is 0.36 arcsec, and the RMS values of $\Delta\alpha\cos\delta$ and $\Delta\delta$ are 0.25 arcsec and 0.25 arcsec, respectively. The coordinate residuals are centered close to zero, indicating that the accepted associations do not show a large global offset between the predicted ephemerides and the calibrated source positions. When the residuals are grouped by adopted aperture magnitude, the median separation increases from about 0.09--0.11 arcsec for relatively bright detections to about 0.27 arcsec near $g_{\rm aper}\simeq\ $18--19 mag. This faint-end rise occurs before the nominal stellar 5$\sigma$ limiting magnitude of the Prototype single-exposure catalogs, which is typically of order $g\sim20$--21 mag. This trend indicates that source centroiding and signal-to-noise ratio dominate the residual budget for most recovered asteroids.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/astrometric_residuals.pdf}
+\caption{Astrometric residual diagnostics. The panels show the observed-minus-predicted separation, \(\Delta\alpha\cos\delta\), \(\Delta\delta\), and separation as a function of the adopted aperture magnitude \(g_{\rm aper}\). In the lower-right panel, the solid curve and shaded region indicate the binned median and 16th--84th percentile range in magnitude bins.}
+\label{fig:astro}
+\end{figure}
+
+The dependence on apparent angular rate is shown in Figure~\ref{fig:sep_rate}. The binned median varies only weakly over the main rate range, suggesting that the present residuals are dominated primarily by source brightness and centroiding precision rather than by apparent motion. Most recovered objects have moderate rates, with a median of 29.28 arcsec h$^{-1}$, essentially the same scale as the commonly quoted apparent motion of a typical MBA near opposition: 30 arcsec h$^{-1}$ \citep{Denneau2009MOPS}. In this regime, the median separation remains close to the full-sample value. The sparsely populated high-rate tail shows larger scatter and should be interpreted with caution because it contains few detections and may be more affected by trailing, centroiding biases, or matching ambiguity. 
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/separation_vs_rate.pdf}
+\caption{Observed-minus-predicted separation as a function of sky-plane angular rate. The density map shows the dominant range of the recovered sample, while the red curve and shaded region show the binned median and the 16th--84th percentile range in logarithmic rate bins. A small number of higher-rate detections are outside the displayed range for clarity; they are included in the full-sample summary statistics quoted in the text.}
+\label{fig:sep_rate}
+\end{figure}
+
+For most well-observed MBAs, the predicted ephemeris uncertainty is expected to be smaller than the centroiding uncertainty of the faint GOTTA Prototype detections, so the observed-minus-predicted residual mainly traces the positional precision of the recovered source. The results therefore show that the Prototype catalogs can provide sub-arcsecond asteroid positions suitable for known-object association and for future orbit-refinement experiments.
+
+\subsection{Temporal Sampling and Pilot Light-Curve Results}
+\label{sec:temporal_sampling}
+\label{sec:period_results}
+
+The scientific value of a high-cadence survey for asteroids depends not only on the number of recovered objects but also on how often individual objects are revisited. Figure~\ref{fig:detections_per_object} shows the number of detections distribution of unique asteroids. These repeated detections are useful for constructing sparse asteroid time series and for checking the internal consistency of the photometry. However, in the current sample the revisit statistics are highly non-uniform. The median number of detections per object is two, the mean is 3.50, and the 84th percentile is six. A small subset of objects has much denser sampling; the most frequently recovered object has 317 detections over nine distinct nights. The five most frequently recovered objects are listed in Table~\ref{tab:most_observed_objects}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/temporal_sampling.pdf}
+\caption{Orbital distribution of recovered known asteroids in semimajor-axis--eccentricity space. Each point represents one unique asteroid, with both color and marker size encoding the number of recovered detections for that object.}
+\label{fig:detections_per_object}
+\end{figure}
+
+\input{tables/most_observed_objects.tex}
+
+The Prototype-only sampling is therefore not sufficient for robust period determination for most objects. This is a limitation for stand-alone period fitting, but the GOTTA Prototype remains valuable for small-body work because it identifies known objects over a wide field, supplies calibrated survey-time photometry, and can trigger or augment targeted follow-up. This sampling limitation motivates the auxiliary light-curve experiment: the GOTTA Prototype detections provide object identities and part of the photometric time series, while the Xinglong Schmidt telescope supplies most of the dense temporal coverage for selected targets.
+
+Applying the period-analysis procedure in Section~\ref{sec:method_lightcurve} to the combined GOTTA Prototype and Xinglong Schmidt data yields 24 retained period-analysis candidates. Twelve objects satisfy the adopted high-confidence criteria, while the remaining twelve are classified as tentative candidates requiring additional observations. Figure~\ref{fig:example_lightcurve_pair} illustrates the distinction between reliable and tentative period solutions. The reliable example shows a stable folded morphology and phase coverage sufficient to constrain the adopted period, whereas the tentative example shows a plausible modulation but weaker phase coverage or stronger alias ambiguity. The full set of folded light curves is provided in Appendix Figures~\ref{fig:lightcurve_reliable} and \ref{fig:lightcurve_questionable}. Appendix Table~\ref{tab:period_validation} lists the full validation sample, including the reliable and tentative candidates. No matched rotation period is found for these objects in the external period database queried in this work.
+
+The reliable solutions are MBAs with adopted periods of 2.84--6.14 hr and a median period of 4.71 hr, consistent with ordinary MBA rotation periods. The pilot sample therefore provides a physically plausible check on the period-search workflow, although the present data do not yet support a population-level interpretation of amplitudes, shapes, or spin-state distributions. The tentative subset includes cases with weaker phase coverage, stronger alias ambiguity, or less secure folded-light-curve morphology, and should be treated as follow-up candidates.
+
+\begin{figure*}
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/lightcurve_25745_reliable_crop.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/lightcurve_51965_questionable_crop.png}
+\end{minipage}
+\caption{Representative folded light curves from the pilot period analysis. The left panel shows asteroid 25745, a reliable solution with a coherent double-peaked light curve and good phase coverage. The right panel shows asteroid 51965, a tentative candidate whose folded light curve suggests periodic modulation but requires additional observations for confirmation. Colored points denote retained measurements from different observation nights, gray points denote measurements excluded or down-weighted by the final fitting procedure where applicable, and black curves show the adopted Fourier models.}
+\label{fig:example_lightcurve_pair}
+\end{figure*}
+
+In addition to rotation periods, asteroid light curves can in principle constrain amplitudes, shape elongation, spin-state properties, and phase-angle-dependent scattering behavior when sufficient temporal and geometric coverage is available. The present validation data are not yet sufficient for such physical modeling, but they demonstrate the first step toward these applications for future GOTTA observations.
+
+\section{Discussion and Conclusions}
+\label{sec:discussion}
+
+The recovered known-asteroid sample demonstrates that calibrated GOTTA Prototype catalogs can support systematic association with cataloged Solar System objects. The complete known-object association chain can be applied to the Prototype survey catalogs: calibrated source catalogs are combined with CMOS footprint filtering and mid-exposure timing, known-object ephemerides are matched to catalog sources, and the accepted associations are augmented with locally computed small-body geometry. This workflow is a prerequisite for future moving-object products, including candidate-level bookkeeping, tracklet construction, and the identification of moving objects in transient-search pipelines.
+
+Known-object recovery is a useful validation mode because the predicted positions of cataloged asteroids are obtained independently of the GOTTA Prototype source extraction. The observed-minus-predicted residuals therefore test the combined effects of WCS quality, timing accuracy, centroiding, ephemeris uncertainty, and matching behavior. The median separation of 0.22 arcsec and the two-dimensional RMS of 0.36 arcsec show that the accepted associations are well localized on the scale required for known-object recovery. The increase of residual with fainter aperture magnitude indicates that centroiding precision and signal-to-noise ratio dominate the residual distribution for most of the sample. The weak dependence on angular rate over the main rate range suggests that trailing is not the primary limitation for the bulk of recovered objects, although the sparsely populated high-rate tail still requires dedicated analysis. The results indicate that the Prototype can deliver sub-arcsecond asteroid positions that are suitable for future astrometric reporting and orbit-refinement experiments, particularly for NEOs, PHAs, and objects with shorter observational arcs.
+
+The pilot rotation-period analysis in Section~\ref{sec:period_results} illustrates how the recovered known-object catalog can be used as the input layer for asteroid time-series work. The GOTTA-only sampling is generally too sparse for period determination, but the addition of Xinglong Schmidt observations allows the period-search method described in Section~\ref{sec:method_lightcurve} to be tested on selected targets. The reliable periods obtained from the combined data should therefore be interpreted as a pipeline validation sample rather than as a complete rotational census.
+
+The limitations of the present analysis have been kept explicit. The sample contains accepted associations rather than all predicted-in-footprint asteroids. The Gaia cross-check is deliberately strict and improves purity at the possible cost of rejecting asteroid detections blended with cataloged stars. Fast-moving NEOs can also produce trailed or elongated images that are not optimally described by the point-source measurements used in the present catalog-level analysis. These issues will motivate future candidate-level bookkeeping and trailed-source analysis.
+
+The Prototype observations also provide practical observing lessons for small-body use. First, preserving accurate mid-exposure times, WCS solutions, source catalogs, and per-source photometric uncertainties is enough to turn a transient-survey data stream into a useful known-asteroid validation set with little additional observing overhead. Second, the recovered sample follows the survey pointing strategy: moderate-elongation evening and morning fields and deeper-night fields closer to opposition contribute different parts of the asteroid sample. Deliberate scheduling of opposition fields, stationary-region fields, and short repeated sequences would increase both the number of recoveries and the fraction of objects useful for light-curve follow-up. Third, sparse survey visits are adequate for association-performance evaluation but not for robust rotation periods; dense same-night sequences or coordinated 60/90 cm follow-up remain necessary for the present Prototype phase. Finally, the small number of recovered high-rate NEO/PHA detections highlights the need for future observing and photometry modes that explicitly account for trailing and elongated moving sources.
+
+For the full GOTTA array, the main advantage will be the combination of large sky coverage and frequent temporal sampling. Denser revisit patterns and multi-site coverage should increase the number of objects with sufficient phase coverage for period recovery, reducing the need for auxiliary observations for many targets. With candidate-level bookkeeping, repeated field visits, multi-band observations, and survey scheduling optimized for moving-object recovery, the same framework can be extended toward NEO monitoring and asteroid light-curve studies.
+
+In summary, we have developed and tested a known-asteroid recovery workflow for GOTTA Prototype photometric catalogs and used it to evaluate the present catalog-level moving-object performance of the Prototype survey. The recovered sample contains 56,230 detections of 16,053 unique known asteroids over 73 nights, including small subsets of NEOs and PHAs. The sample is dominated by MBAs and provides statistically useful distributions in sky position, orbital class, aperture magnitude, angular rate, observing geometry, astrometric residual, and repeated temporal sampling. The sub-arcsecond observed-minus-predicted residuals demonstrate that the current catalog products are suitable for known-object association. The pilot light-curve analysis identifies 12 reliable rotation-period measurements from the combined GOTTA Prototype and Xinglong Schmidt validation sample, together with 12 tentative candidates requiring follow-up. Together, these results provide the first moving-object validation data set for the GOTTA Prototype and define the next steps toward candidate-level detection, tracklet construction, and asteroid light-curve analysis.
+
+\begin{acknowledgements}
+The authors acknowledge support from the Strategic Priority Research Program of the Chinese Academy of Sciences with Grant Nos. XDB0550100 and XDB0550000, the National Natural Science Foundation of China (NSFC; grant Nos. 12120101003, 12373010, 12233008, and 12503019), and the China Manned Space Project (No. CMS-CSST-2025-A06). The authors also acknowledge the National Key R\&D Program of China (grant Nos. 2023YFA1608100, 2023YFA1607804, 2022YFA1602902, 2023YFA1607800, and 2025YFE0202300), and the Programs of National Astronomical Observatories, Chinese Academy of Sciences, with Grant Nos. E5ZQ7801, E5ZB7801, and E4TG2001.
+
+The GOTTA (Global Open Transient Telescope Array, also known as SiTian) Prototype Telescope is the pioneering unit of the global network dedicated to discovering and studying astronomical transients. The development and operation of the telescope are supported by the National Astronomical Observatories, Chinese Academy of Sciences (NAOC) and the University of Chinese Academy of Sciences (UCAS). Research related to the telescope is funded through the NAOC Programs under Grant Nos. E4TG2001 and E5ZB7801, as well as the Strategic Priority Research Program of the Chinese Academy of Sciences under Grant Nos. XDB0550100 and XDB0550000.
+
+The 60/90 cm Schmidt telescope at Xinglong Observatory is operated by the Wide-field Survey and Galaxy Physics (WSGP) research team at NAOC. Its operation is supported by the CAS Special Funds for Observatory and Facility Development and by a contribution from the Zhengjia Enterprise Group. The observations and operations are also supported by the National Natural Science Foundation of China (NSFC; grant Nos. 12120101003 and 12373010), the National Key R\&D Program of China (grant Nos. 2022YFA1602902 and 2023YFA1607804), and the Strategic Priority Research Program of the Chinese Academy of Sciences (Grant Nos. XDB0550100 and XDB0550000).
+\end{acknowledgements}
+
+Software: Aleph\footnote{\url{https://github.com/josepenaz/ephs}}, Astropy \citep{Astropy2013,Astropy2018,Astropy2022}, NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}, Matplotlib \citep{Hunter2007}, pandas \citep{McKinney2010}, astroquery \citep{Ginsburg2019}, and healpy/HEALPix \citep{Gorski2005}.
+
+\clearpage
+\appendix
+
+\section{Light-Curve Validation}
+\label{app:lightcurve}
+
+\input{tables/period_reliable_objects.tex}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/lightcurve_reliable.png}
+\caption{Phase-folded light curves for the 12 objects assigned reliable final quality flags in the updated combined GOTTA Prototype and Xinglong Schmidt validation sample. Colored points denote retained measurements from different data subsets, gray points denote measurements excluded or down-weighted by the final fitting procedure, where applicable, and black curves show the adopted Fourier models. Each panel gives the object identifier and the adopted period information used in the current period analysis.}
+\label{fig:lightcurve_reliable}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{figures/lightcurve_questionable.png}
+\caption{Same as Figure~\ref{fig:lightcurve_reliable}, but for the 12 objects assigned tentative final quality flags. These solutions are retained in the validation sample but require additional observations for confirmation.}
+\label{fig:lightcurve_questionable}
+\end{figure}
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem[Astropy Collaboration et al.(2013)]{Astropy2013}
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J., et al. 2013, A\&A, 558, A33, doi:10.1051/0004-6361/201322068
+
+\bibitem[Astropy Collaboration et al.(2018)]{Astropy2018}
+Astropy Collaboration, Price-Whelan, A. M., Sipocz, B. M., et al. 2018, AJ, 156, 123, doi:10.3847/1538-3881/aabc4f
+
+\bibitem[Astropy Collaboration et al.(2022)]{Astropy2022}
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L., et al. 2022, ApJ, 935, 167, doi:10.3847/1538-4357/ac7c74
+
+\bibitem[Bellm et al.(2019)]{Bellm2019}
+Bellm, E. C., Kulkarni, S. R., Graham, M. J., et al. 2019, PASP, 131, 018002, doi:10.1088/1538-3873/aaecbe
+
+\bibitem[Denneau et al.(2009)]{Denneau2009MOPS}
+Denneau, L., Jedicke, R., Grav, T., et al. 2009, in Proc. Advanced Maui Optical and Space Surveillance Technologies Conference, Asteroid Detection with the Pan-STARRS Moving Object Processing System
+
+\bibitem[Denneau et al.(2013)]{Denneau2013}
+Denneau, L., Jedicke, R., Grav, T., et al. 2013, PASP, 125, 357, doi:10.1086/670337
+
+\bibitem[Drake et al.(2009)]{Drake2009}
+Drake, A. J., Djorgovski, S. G., Mahabal, A., et al. 2009, ApJ, 696, 870, doi:10.1088/0004-637X/696/1/870
+
+\bibitem[Gaia Collaboration et al.(2023)]{Gaia2023}
+Gaia Collaboration, Vallenari, A., Brown, A. G. A., et al. 2023, A\&A, 674, A1, doi:10.1051/0004-6361/202243940
+
+\bibitem[Ginsburg et al.(2019)]{Ginsburg2019}
+Ginsburg, A., Sipocz, B. M., Brasseur, C. E., et al. 2019, AJ, 157, 98, doi:10.3847/1538-3881/aafc33
+
+\bibitem[G\'orski et al.(2005)]{Gorski2005}
+G\'orski, K. M., Hivon, E., Banday, A. J., et al. 2005, ApJ, 622, 759, doi:10.1086/427976
+
+\bibitem[Han et al.(2025)]{Han2025MiniSitianWhitePaper}
+Han, H., Huang, Y., Wang, B., et al. 2025, Research in Astronomy and Astrophysics, 25, 044009, doi:10.1088/1674-4527/adc791
+
+\bibitem[Harris et al.(2020)]{Harris2020}
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al. 2020, Nature, 585, 357, doi:10.1038/s41586-020-2649-2
+
+\bibitem[Huang et al.(2025)]{Huang2025MiniSitian}
+Huang, Y., Liu, J., Wu, H., et al. 2025, Research in Astronomy and Astrophysics, 25, 044001, doi:10.1088/1674-4527/adc795
+
+\bibitem[Hunter(2007)]{Hunter2007}
+Hunter, J. D. 2007, Computing in Science \& Engineering, 9, 90, doi:10.1109/MCSE.2007.55
+
+\bibitem[Ivezi\'c et al.(2019)]{Ivezic2019}
+Ivezi\'c, Z., Kahn, S. M., Tyson, J. A., et al. 2019, ApJ, 873, 111, doi:10.3847/1538-4357/ab042c
+
+\bibitem[Jones et al.(2018)]{Jones2018}
+Jones, R. L., Slater, C. T., Moeyens, J., et al. 2018, Icarus, 303, 181, doi:10.1016/j.icarus.2017.11.033
+
+\bibitem[Kaasalainen \& Torppa(2001)]{Kaasalainen2001a}
+Kaasalainen, M., \& Torppa, J. 2001, Icarus, 153, 24, doi:10.1006/icar.2001.6673
+
+\bibitem[Kaasalainen et al.(2001)]{Kaasalainen2001b}
+Kaasalainen, M., Torppa, J., \& Muinonen, K. 2001, Icarus, 153, 37, doi:10.1006/icar.2001.6674
+
+\bibitem[Kubica et al.(2007)]{Kubica2007}
+Kubica, J., Denneau, L., Grav, T., et al. 2007, Icarus, 189, 151, doi:10.1016/j.icarus.2007.01.008
+
+\bibitem[Lomb(1976)]{Lomb1976}
+Lomb, N. R. 1976, Ap\&SS, 39, 447, doi:10.1007/BF00648343
+
+\bibitem[Larsen et al.(2007)]{Larsen2007}
+Larsen, J. A., Roe, E. S., Albert, C. E., et al. 2007, AJ, 133, 1247, doi:10.1086/511155
+
+\bibitem[Liu et al.(2021)]{Liu2021}
+Liu, J., Soria, R., Wu, X.-F., Wu, H., \& Shang, Z. 2021, Anais da Academia Brasileira de Ciencias, 93, 20200628, doi:10.1590/0001-3765202120200628
+
+\bibitem[Liu et al.(2025)]{LiuZhaoxing2025AsteroidLC}
+Liu, Z., Gao, J., Gu, H., et al. 2025, Research in Astronomy and Astrophysics, 25, 044010, doi:10.1088/1674-4527/adc793
+
+\bibitem[Zhengyang Li et al.(in preparation)]{LiZhengyangInPrep}
+Li, Z., et al. in preparation
+
+\bibitem[Niu Li et al.(in preparation)]{LiNiuInPrep}
+Li, N., et al. in preparation
+
+\bibitem[Mainzer et al.(2023)]{Mainzer2023}
+Mainzer, A. K., Masiero, J. R., Abell, P. A., et al. 2023, PSJ, 4, 224, doi:10.3847/PSJ/ad0468
+
+\bibitem[Morrison(1992)]{Morrison1992}
+Morrison, D. 1992, The Spaceguard Survey: Report of the NASA International Near-Earth-Object Detection Workshop, NASA Technical Memorandum 107979, NASA NTRS:19920025001, \url{https://ntrs.nasa.gov/search.jsp?R=19920025001}
+
+\bibitem[Muinonen et al.(2010)]{Muinonen2010}
+Muinonen, K., Belskaya, I. N., Cellino, A., et al. 2010, Icarus, 209, 542, doi:10.1016/j.icarus.2010.04.003
+
+\bibitem[McKinney(2010)]{McKinney2010}
+McKinney, W. 2010, in Proceedings of the 9th Python in Science Conference, 56, doi:10.25080/Majora-92bf1922-00a
+
+\bibitem[Patterson et al.(2019)]{Patterson2019}
+Patterson, M. T., Bellm, E. C., Rusholme, B., et al. 2019, PASP, 131, 018001, doi:10.1088/1538-3873/aae904
+
+\bibitem[Scargle(1982)]{Scargle1982}
+Scargle, J. D. 1982, ApJ, 263, 835, doi:10.1086/160554
+
+\bibitem[Schwarz(1978)]{Schwarz1978}
+Schwarz, G. 1978, Annals of Statistics, 6, 461, doi:10.1214/aos/1176344136
+
+\bibitem[Schwamb et al.(2023)]{Schwamb2023}
+Schwamb, M. E., Jones, R. L., Yoachim, P., et al. 2023, ApJS, 266, 22, doi:10.3847/1538-4365/acc173
+
+\bibitem[Stellingwerf(1978)]{Stellingwerf1978}
+Stellingwerf, R. F. 1978, ApJ, 224, 953, doi:10.1086/156444
+
+\bibitem[Stokes et al.(2000)]{Stokes2000}
+Stokes, G. H., Evans, J. B., Viggh, H. E. M., Shelly, F. C., \& Pearce, E. C. 2000, Icarus, 148, 21, doi:10.1006/icar.2000.6493
+
+\bibitem[Tonry et al.(2018)]{Tonry2018}
+Tonry, J. L., Denneau, L., Heinze, A. N., et al. 2018, PASP, 130, 064505, doi:10.1088/1538-3873/aabadf
+
+\bibitem[Vere\v{s} \& Chesley(2017)]{Veres2017}
+Vere\v{s}, P., \& Chesley, S. R. 2017, AJ, 154, 13, doi:10.3847/1538-3881/aa73d0
+
+\bibitem[Virtanen et al.(2020)]{Virtanen2020}
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020, Nature Methods, 17, 261, doi:10.1038/s41592-019-0686-2
+
+\bibitem[Warner et al.(2009)]{Warner2009}
+Warner, B. D., Harris, A. W., \& Pravec, P. 2009, Icarus, 202, 134, doi:10.1016/j.icarus.2009.02.003
+
+\bibitem[Xiao et al.(2025)]{Xiao2025}
+Xiao, K., Li, Z., Huang, Y., et al. 2025, Research in Astronomy and Astrophysics, 25, 044006, doi:10.1088/1674-4527/adc78d
+
+\end{thebibliography}
+
+\end{document}

@@ -1,5 +1,15 @@
 # WORKLOG
 
+## 2026-10-02
+
+- task: 核对 RAA-2026-0492 正式送审底稿，并在本地新建 revise1。
+- files_changed: `revise1/`（原样源码、模板、图表、附件备份、核对脚本与记录）；`README.md`、`WORKLOG.md`、`PLAN.md`。
+- commands_run: git status/branch/fetch/log；ZipFile/PdfReader；Tectonic；Poppler；逐页文本和图像 SHA-256 比对；全部图表视觉对照。
+- key_findings: 本次 ZIP 与系统 PDF 为同一稿件版本；PDF 为 2 页投稿封面 + 23 页论文；23/23 页文字一致，22/22 嵌入栅格图像像素一致；20 个 ZIP 成员原样复制。
+- validation: OT1 独立入口恢复 Times 字体及 23 页分页，编译无未定义引用/文献或 overfull；Python 核对脚本通过语法检查和实际输入运行。
+- remaining_issues: 修改说明第 0.1 节的旧版判断不适用于本次附件；本次只初始化正式返修底稿，尚未改正文、重算统计或接入光变结果。
+- next_step: 后续正式返修使用 `revise1/main.tex`；保留原始附件、核对记录及早期 v9 工作区。旧工作区未提交改动保持原样。
+
 ## 2026-07-02
 
 - task: 定位 v9 workflow/流程图原始生成入口

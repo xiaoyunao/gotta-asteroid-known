@@ -23,6 +23,7 @@ Large FITS data products are kept locally and are not committed to git.
 - `docs/FIGURES.md`: figure/output asset descriptions
 - `outputs/`: tracked figure products and figure-support JSON
 - `paper_draft/`: local manuscript drafts, reference materials, generated figures/tables, and compiled PDFs
+- `revise1/`: verified RAA-2026-0492 submission source and first-revision workspace; see its README for baseline evidence and local compilation
 
 ## Local Data
 

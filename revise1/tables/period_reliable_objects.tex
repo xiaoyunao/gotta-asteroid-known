@@ -1,0 +1,51 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Period-analysis validation sample from the combined GOTTA Prototype and Xinglong 60/90 cm Schmidt Telescope data. The measurement counts are combined over all input data sets.}
+\label{tab:period_validation}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{threeparttable}
+\begin{tabular}{rrrrrrrccrcc}
+\toprule
+Object ID & $H$ & $N_{\rm total}^{a}$ & $N_{\rm eff}^{b}$ & Span & $P_{\rm rot}$ & $\Delta P$ & Model$^{c}$ & Photometry$^{d}$ & $N_{\rm clust}^{e}$ & Search$^{f}$ & Final$^{g}$ \\
+          & (mag) & & & (hr) & (hr) & (hr) & & & & & \\
+\midrule
+2175 & 14.42 & 796 & 671 & 123.4 & 4.887 & 0.001 & $P$ & Aper & 4 & Rel. & Rel. \\
+4479 & 13.26 & 1462 & 1454 & 195.9 & 3.006 & 0.020 & $P$ & Aper & 7 & Rel. & Rel. \\
+5424 & 13.57 & 757 & 722 & 99.9 & 5.489 & 0.001 & $2P$ & Kron & 3 & Good & Rel. \\
+7531 & 14.07 & 503 & 503 & 49.0 & 3.338 & $<0.001$ & $2P$ & PSF & 6 & Rel. & Rel. \\
+12148 & 14.50 & 459 & 457 & 29.5 & 4.525 & 0.010 & $2P$ & Aper & 5 & Rel. & Rel. \\
+19376 & 15.18 & 1093 & 1066 & 196.5 & 5.490 & $<0.001$ & $P$ & Aper & 6 & Rel. & Rel. \\
+22542 & 15.97 & 229 & 190 & 23.9 & 2.844 & 0.0070 & $P$ & Kron & 2 & Poss. & Rel. \\
+25745 & 13.15 & 1541 & 1540 & 170.8 & 5.514 & $<0.001$ & $2P$ & PSF & 6 & Rel. & Rel. \\
+46082 & 15.41 & 1211 & 1181 & 171.6 & 5.691 & 0.001 & $P$ & PSF & 6 & Rel. & Rel. \\
+72918 & 16.66 & 1473 & 1466 & 221.9 & 6.139 & $<0.001$ & $P$ & PSF & 6 & Rel. & Rel. \\
+79589 & 16.25 & 443 & 443 & 50.2 & 3.363 & 0.010 & $P$ & Aper & 9 & Rel. & Rel. \\
+97776 & 15.31 & 588 & 587 & 78.1 & 3.537 & 0.042 & $2P$ & PSF & 6 & Rel. & Rel. \\
+7558 & 13.45 & 438 & 392 & 51.3 & 4.112 & 0.002 & $P$ & PSF & -- & Rel. & Tent. \\
+11382 & 15.46 & 615 & 591 & 53.1 & 15.284 & 0.027 & $2P$ & Aper & 6 & Rel. & Tent. \\
+17341 & 16.58 & 191 & 189 & 25.9 & 5.168 & 0.034 & $2P$ & PSF & 4 & Rel. & Tent. \\
+28036 & 13.42 & 226 & 222 & 4.9 & 4.450 & 0.160 & $P$ & PSF & 4 & Rel. & Tent. \\
+44099 & 16.02 & 216 & 209 & 4.8 & 3.526 & 0.121 & $2P$ & PSF & 6 & Rel. & Tent. \\
+50292 & 16.29 & 522 & 496 & 53.4 & 2.519 & 0.002 & $P$ & Aper & 4 & Rel. & Tent. \\
+51965 & 13.00 & 243 & 207 & 5.5 & 6.682 & 0.084 & $P$ & PSF & 6 & Rel. & Tent. \\
+54005 & 14.54 & 810 & 760 & 124.6 & 3.536 & 0.094 & $P$ & PSF & 4 & Rel. & Tent. \\
+57499 & 14.83 & 206 & 204 & 24.0 & 6.113 & 0.077 & $P$ & PSF & 4 & Rel. & Tent. \\
+68679 & 14.56 & 244 & 243 & 4.7 & 6.114 & 0.148 & $2P$ & Aper & 4 & Rel. & Tent. \\
+171725 & 16.69 & 286 & 276 & 26.3 & 5.041 & 0.012 & $2P$ & PSF & 5 & Rel. & Tent. \\
+750849 & 15.94 & 215 & 210 & 4.8 & 4.876 & 0.141 & $2P$ & Kron & 8 & Rel. & Tent. \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item[$a$] Total number of photometric measurements available for the period-analysis pipeline.
+\item[$b$] Number of measurements retained after quality cuts and outlier rejection.
+\item[$c$] Period interpretation adopted for the final folded light curve: single-period solution (\(P\)) or double-period solution (\(2P\)). For double-peaked asteroid light curves, the \(2P\) solution is interpreted as the physical rotation period.
+\item[$d$] Photometric measurement used for the adopted solution: aperture (Aper), PSF, or Kron-like photometry.
+\item[$e$] Number of period-search estimates in the adopted consistency cluster.
+\item[$f$] The search-quality flag summarizes the automated period search: ``Rel.'' indicates that multiple search methods or photometric measurements recover a consistent period cluster, ``Good'' indicates a usable but less redundant search result, and ``Poss.'' indicates a possible single-method or weakly clustered candidate.
+\item[$g$] The final-quality flag is assigned after inspection of the refined \(P\) and \(2P\) fits. A final ``Rel.'' object has a stable \(P\)/\(2P\) interpretation, a coherent folded morphology, and no obvious competing alias in the retained data. A final ``Tent.'' object shows plausible modulation but has stronger alias ambiguity, poorer phase coverage, or mutually inconsistent \(P\) and \(2P\) refinements.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

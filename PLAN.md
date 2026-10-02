@@ -1,6 +1,18 @@
 # PLAN
 
-## Current objective
+## Current objective — 2026-10-02
+
+已核对正式送审 ZIP 与系统 proof，并初始化独立的 `revise1/`；后续正式返修以
+`revise1/main.tex` 为底稿。详细计划与原始材料索引见 `revise1/PLAN.md` 和 `revise1/README.md`。
+
+- Milestones: 同版核对、原样解包、附件备份、可复现编译/比较和基线记录已完成。
+- Outstanding issues: 本次未开展实质返修；修改说明第 0.1 节版本判断已被实际核对纠正；待后续正文/数据任务与光变合作者结果。
+- Validation: 系统 PDF 后 23 页与重编稿逐页文字一致；22 个栅格图像像素一致；20 个 ZIP 成员逐字节一致。
+- Next recommended step: 在 revise1 中逐项推进后续获明确指示的返修工作，以原始 ZIP 与 proof 追溯修改。
+
+以下保留 2026-07 及更早的执行计划作为历史上下文；若与本节冲突，以本节及 revise1 计划为准。
+
+## Previous plan: Current objective
 
 准备根据审稿意见重新绘制或微调 v9 图表资产。
 默认只修改 `scripts/generate_paper_products.py`、`paper_draft/figures_v9/`、`paper_draft/tables_v9/`
@@ -61,7 +73,7 @@ Table 2 最新调整为 `tabular*{1.10\textwidth}`：第 2--3 列固定小间距
 已新增两个指定 light-curve 子图裁剪资产：`lightcurve_25745_reliable_crop.png` 和 `lightcurve_51965_questionable_crop.png`，尺寸均为 `1500 x 1200 px`。
 后续重点是接收用户在 Overleaf 修改后的 tex/zip 或继续按需提供单独图表资产；不要新建 v10，除非用户明确要求。
 
-## Milestones
+## Previous plan: Milestones
 
 1. 已初始化本地 git 仓库和项目记忆文件
 2. 已从服务器总表筛选得到本地 `gotta_asteroids.fits`
@@ -131,7 +143,7 @@ Table 2 最新调整为 `tabular*{1.10\textwidth}`：第 2--3 列固定小间距
 66. 已在黄道坐标 HEALPix 图中叠加橙色赤道面曲线，不加 legend
 67. 已重画 orbit-element 图：legend 改为 `MBA/OMB/TJN/IMB/MCA/NEA/TNO/Other`，`NEA` 合并 Amor/Apollo/Aten，`Asteroid` 并入 `Other`，`q` 标签为数学公式，MBA 改为 cyan
 
-## Outstanding issues
+## Previous plan: Outstanding issues
 
 - Fig. 1 已按用户最近反馈微调，等待最终视觉确认
 - Cutout 背景扣除版观感偏 residual display；如需更接近原始图，可继续调亮度/contrast
@@ -152,7 +164,7 @@ Table 2 最新调整为 `tabular*{1.10\textwidth}`：第 2--3 列固定小间距
 - `Morrison1992` 为 NASA technical memorandum，未找到 DOI，已补 NASA NTRS record URL；两条 Li et al. in preparation 无 DOI
 - 当前本机可用 `tectonic`；未发现 `/Library/TeX/texbin/xelatex` 或 `latexmk`
 
-## Validation criteria
+## Previous plan: Validation criteria
 
 - `gotta_asteroids.fits` 存在于本地工作区但不提交 git：已完成
 - 有用脚本已按用途放入当前仓库：已完成
@@ -216,7 +228,7 @@ Table 2 最新调整为 `tabular*{1.10\textwidth}`：第 2--3 列固定小间距
 - v9 终稿前重编成功，共 25 页，A4 页面尺寸 `595.28 x 841.89 pts`；`v9.log` 未发现 undefined references、undefined citations、overfull、float-too-large、missing files 或 LaTeX errors；PDF 文本抽取未发现旧问题文本残留
 - v9 通读报告清理后 `paper_draft/v9.pdf` 编译成功，共 25 页，A4 页面尺寸 `595.28 x 841.89 pts`；`v9.log` 未发现 undefined references、undefined citations、overfull、float-too-large、missing files 或 LaTeX errors；PDF 文本抽取确认 Table 5 在 pages 18--19 且先于 page 19 的 Discussion 标题，Fig. A.1/Fig. A.2 分别在 pages 22/23
 
-## Next recommended steps
+## Previous plan: Next recommended steps
 
 1. 用户检查 `reviewer_figures_20260701/fig1_review_cutouts.png`，确认是否还需要调整 full-frame stretch、cutout scale、marker 长度或标签位置
 2. 如需继续微调，只改 `reviewer_figures_20260701/make_fig1_review.py` 并重新生成 PNG/PDF

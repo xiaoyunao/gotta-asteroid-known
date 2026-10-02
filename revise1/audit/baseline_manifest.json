@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-02",
+  "zip_name": "GOTTA_Prototype__Known_Asteroid_Extraction_and_Statistical_Performance_Evaluation.zip",
+  "zip_sha256": "3ca961037b7fabc5e5e88ee531f11073097083dfaefce53f21325ea169a73b28",
+  "files_sha256": {
+    "main.tex": "cce218222b69a6649ad7184b3026621ed7799777d05b18a21609029170ff6af2",
+    "raa.bst": "3d5e8d3009423d11ad0bc6915fc8bb77adce8cb8bec224e99cb3d1242c1b871a",
+    "raa.cls": "c522c4576d5aebcc80408459714d49bba4f77edf196545e51781db08ac8e0306",
+    "tables/most_observed_objects.tex": "8c42553f3f259ce13a84c9582a66a9b6f24ed6ca826f9a3c4e661542328c04d5",
+    "tables/orbit_class_statistics.tex": "b304a8856f54e1ca6888640f143b07017ed51d934b0f1afda945f9b4c64e743c",
+    "tables/overall_statistics.tex": "9787f6da1909071ad88ad67e4dd62affcdf2ffca7ed3c0c5e778469da6b63468",
+    "tables/period_reliable_objects.tex": "6b1d9812d3bc96845a8c92afe0959a6d5a4b2798991028e75570faec2715af8f",
+    "figures/gotta_ecliptic_healpix_nside64.pdf": "b7afcf6142741c3b78938e0c022711f8f916c27fbf6e5a54092a77b0f997259c",
+    "figures/lightcurve_25745_reliable_crop.png": "9b79a9e9b83767d43a68647245d560d4e7e811e1a6616214be8826e551b63066",
+    "figures/astrometric_residuals.pdf": "a1ce1abcc5fb16494049d9affbbb8d7eae298f6374775afd3be96031118581a7",
+    "figures/asteroid_orbits.pdf": "ba92167b34fff7c2a466571b88f615fa7133a103009ab3c832d7ec3bd40bf16a",
+    "figures/flowchart.pdf": "4ddd7ea7c2fba167aabc00a985e219707abd81f2893d40fa8b32115c4a496431",
+    "figures/lightcurve_51965_questionable_crop.png": "261061fd5f00e2149fd27cc7d45d2e7e35474cc451ac10fbf2269b9a5cb8a21e",
+    "figures/lightcurve_questionable.png": "606749fa9f35c20727d731ef1e6544ac81b92317a34be9c09cc5e6ab546bd778",
+    "figures/lightcurve_reliable.png": "392f203aabc762bbb454b16c1b6de60f9eeac1a84efe006c301f41666669aeaf",
+    "figures/motion_geometry.pdf": "8064ecfba073e607b3183178c2efdf2b7df2e3bca29c56b488421758382b2789",
+    "figures/photometric_statistics.pdf": "7413e3c20045abb1db61c082f5563fb2a75d1de57fa94c4c51b36569b77e51ed",
+    "figures/separation_vs_rate.pdf": "dc13d787250e007e3907c13f0542b927a34e75651ae731247b4fbecb18879f03",
+    "figures/sitian_pilot_asteroid_statistics.pdf": "71684bf48cff1e996dc91926c51d0723cc030c16cbc18624c6fdfc51f40f27a0",
+    "figures/temporal_sampling.pdf": "a073c98c580006e7ceaae7b2981f8bfad678f8e94fb6412b529cffac2040a3e6"
+  }
+}
