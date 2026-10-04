@@ -1,0 +1,32 @@
+{
+  "raw_input_unchanged": true,
+  "mask_and_counts": true,
+  "unique_source_object": true,
+  "author_frontmatter_unchanged": true,
+  "acknowledgements_unchanged": true,
+  "unchanged_assets": [
+    "raa.cls",
+    "raa.bst",
+    "figures/flowchart.pdf",
+    "tables/period_reliable_objects.tex",
+    "figures/lightcurve_reliable.png",
+    "figures/lightcurve_questionable.png",
+    "figures/lightcurve_25745_reliable_crop.png",
+    "figures/lightcurve_51965_questionable_crop.png"
+  ],
+  "missing_citations": [],
+  "unused_bibliography_keys": [
+    "Muinonen2010",
+    "Schwarz1978",
+    "Xiao2025"
+  ],
+  "geometry_finite_counts": {
+    "r_AU": 55661,
+    "delta_AU": 55661,
+    "phase_deg": 55661,
+    "ang_rate_arcsec_hour": 55661
+  },
+  "lc_affected": [],
+  "independent_geometry_max_difference_arcsec": 0.003464506966111,
+  "distance_triangle_max_difference_deg": 0.030326515413406696
+}

@@ -2,3 +2,13 @@ reference/
 build/
 audit/rendered/
 audit/comparison-rerun.json
+**/__pycache__/
+# Regenerable previews; manuscript PDF figures remain tracked.
+figures/sitian_pilot_asteroid_statistics.png
+figures/gotta_ecliptic_healpix_nside64.png
+figures/asteroid_orbits.png
+figures/motion_geometry.png
+figures/photometric_statistics.png
+figures/astrometric_residuals.png
+figures/separation_vs_rate.png
+figures/temporal_sampling.png

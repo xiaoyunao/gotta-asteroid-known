@@ -1,0 +1,10 @@
+{
+  "snapshot_date": "2026-10-04",
+  "sources_sha256": {
+    "scripts/generate_paper_products.py": "f41218d77d28cfd47f5b6f6805d852eaa98b56401fb11b167f217f5b8d2485e2",
+    "reviewer_figures_20260701/make_orbit_revision.py": "a47b3b119fe0e64086fb29f39c884e9dfddcd4b6fc6a92228e5470262570f708",
+    "reviewer_figures_20260701/make_ecliptic_healpix.py": "d77103e3093cdf8ce941d2f413d1a7b4bf3d4953ae0a29aa123bf35fa947981c",
+    "reviewer_figures_20260701/make_fig1_review.py": "11007615314a04e39287f3f52e43b0d182808ec24e3917eaf98a3941e8de2c0a"
+  },
+  "note": "Frozen existing plotting helpers; no changes to earlier figure workspaces."
+}

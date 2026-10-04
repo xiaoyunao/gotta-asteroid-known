@@ -1,5 +1,17 @@
 # WORKLOG
 
+## 2026-10-04
+
+- task: 按用户授权完成正式返修当前可执行部分，并建立/完成 goal。
+- files_changed: revise1/main.tex、Fig.1/3–9、Table1–3、独立重算/审计/报告脚本、逐段图表对照及项目记忆；未覆盖旧工作区。
+- commands_run: git fetch/status/log；FITS去重/列检查；1 arcsec筛选与全样本重算；Astropy太阳方向交叉验证；Python语法/不变区域校验；Tectonic及Poppler；本地git里程碑。
+- findings: 删除463关联，55,767探测/15,957目标；NEO75、PHA17；径向RMS0.341770607 arcsec。旧get_sun转ICRS的有限距离原点错误导致90.16°，新观测者原点结果141.813349821°；旧晨昏距角探索也受此错误影响，不再作为正式结论依据。
+- validation: 30条独立几何核对最大差0.003465 arcsec；无重复/越界点；21页PDF无undefined/overfull，全部页面视觉检查；作者/致谢/模板/LC资产及原FITS不变。
+- decisions: 用户确认使用现有星表，轨道元数据标签不必据此改稿，以论文方法描述为准；不再将其列为待办。
+- deliverables: revise1/build/revise1.pdf、revise1_source.zip、REVISION_DETAILS.html（47项文字/8图/3表）、CHANGES_DETAILED.md、REVISION_LOG.md。
+- remaining: 合作者负责物理周期、P/2P、误差、分类和光变图表；本轮不宣称审稿意见3–4完成，6个可对照LC目标的23条记录未受筛选影响，另18个不在当前统计表。
+- next_step: 接收合作者统一最终结果后同步摘要/正文/表A.1/图10及A.1–A.2；提交前检查最终全稿。
+
 ## 2026-10-02
 
 - task: 核对 RAA-2026-0492 正式送审底稿，并在本地新建 revise1。

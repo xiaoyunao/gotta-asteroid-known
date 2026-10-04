@@ -1,0 +1,10 @@
+{
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+  "astropy": "6.1.3",
+  "numpy": "1.26.4",
+  "pandas": "2.2.2",
+  "scipy": "1.16.2",
+  "matplotlib": "3.9.2",
+  "healpy": "1.18.1",
+  "tectonic": "Tectonic 0.16.9"
+}

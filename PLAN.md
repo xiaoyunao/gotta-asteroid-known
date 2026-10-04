@@ -1,5 +1,16 @@
 # PLAN
 
+## Current objective — 2026-10-04
+
+已完成用户授权的revise1非光变返修，当前稿件入口为revise1/main.tex，交付与逐项说明见revise1/README.md。
+
+- Milestones: 全文与引言/讨论修订、1 arcsec一致选择、8张图/3张表重算、太阳距角错误修复、编译/视觉检查及详细新旧对照已完成。
+- Validation: 55,767次接受探测、15,957目标；21页PDF，无未定义引用或overfull；原始数据、作者/致谢/模板和LC科学资产不变。
+- Outstanding issues: 仅光变科学修订等待合作者；数据来源标签问题按用户确认已解决。
+- Next recommended steps: 接入统一物理周期、误差/质量判据和最终光变图表后，统一同步全稿；不自行判断P/2P。
+
+以下旧计划保留作历史上下文，若冲突，以本节及revise1/PLAN.md为准。
+
 ## Current objective — 2026-10-02
 
 已核对正式送审 ZIP 与系统 proof，并初始化独立的 `revise1/`；后续正式返修以
