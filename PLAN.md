@@ -1,5 +1,13 @@
 # PLAN
 
+## Current objective — 2026-11-26
+
+按用户要求将本轮 revise1 完整交付推送到 GitHub main，包括最终 PDF 和源码 ZIP。
+
+- Scope: 送审基线 d6c9ca4、正式返修 63ed72d，以及本次最终交付文件和记录。
+- Validation: 推送后核对本地 HEAD 与 origin/main 相同；保留旧工作区未提交改动。
+- Outstanding issues / Next steps: 等待合作者光变科学结果并统一全稿。
+
 ## Current objective — 2026-10-04
 
 已完成用户授权的revise1非光变返修，当前稿件入口为revise1/main.tex，交付与逐项说明见revise1/README.md。

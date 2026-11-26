@@ -1,5 +1,15 @@
 # WORKLOG
 
+## 2026-11-26
+
+- task: 按用户要求将本轮 revise1 修改推送到 GitHub。
+- files_changed: 显式纳入 build/revise1.pdf 和 build/revise1_source.zip 两份最终交付，其他 build 临时文件继续忽略；更新项目记忆。
+- commands_run: git status/branch/remote/fetch/log；核对 origin/main..HEAD；ZIP 完整性检查；git push origin main。
+- validation: 推送前本地领先远端两个提交、无分叉；revise1 工作副本无未提交改动；最终交付均小于 GitHub 单文件限制。
+- scope: 本轮 revise1 基线、源码、图表、脚本、审计和详细修改说明一并上传；更早旧工作区的未提交修改保留，不混入本次提交。
+- remaining: 光变科学结果仍待合作者；远端推送后通过分支 SHA 核对。
+- next_step: 接入合作者最终光变结果。
+
 ## 2026-10-04
 
 - task: 按用户授权完成正式返修当前可执行部分，并建立/完成 goal。
