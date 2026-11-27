@@ -1,0 +1,117 @@
+{
+  "objects": 97,
+  "cleaned": 44345,
+  "in_fit": 44111,
+  "status_counts": {
+    "tentative": 97
+  },
+  "first_date": "2024-11-06",
+  "last_date": "2025-07-05",
+  "main_examples": 2,
+  "appendix_examples": 18,
+  "new_intervals": 20,
+  "supported_count": 0,
+  "interpretation": "No claim of 97 physical rotation determinations. Conservative candidate catalogue; reference consistency recorded without upgrading original-reference quality.",
+  "updated_periods": [
+    {
+      "number": 2175,
+      "input_period_h": 4.884059611725529,
+      "period_adopted_h": 4.883445760204539
+    },
+    {
+      "number": 4479,
+      "input_period_h": 2.8904648149746412,
+      "period_adopted_h": 2.890436437370203
+    },
+    {
+      "number": 7531,
+      "input_period_h": 3.3370099246754465,
+      "period_adopted_h": 3.3371991307898172
+    },
+    {
+      "number": 7558,
+      "input_period_h": 4.117010585456104,
+      "period_adopted_h": 4.119248805482283
+    },
+    {
+      "number": 12148,
+      "input_period_h": 4.985495771213629,
+      "period_adopted_h": 4.985495770474456
+    },
+    {
+      "number": 22542,
+      "input_period_h": 3.259271284769163,
+      "period_adopted_h": 3.2524047281111104
+    },
+    {
+      "number": 30863,
+      "input_period_h": 3.547871392488274,
+      "period_adopted_h": 3.543591473737575
+    },
+    {
+      "number": 32707,
+      "input_period_h": 3.874040597073105,
+      "period_adopted_h": 3.874040569986313
+    },
+    {
+      "number": 50292,
+      "input_period_h": 2.5188105445202336,
+      "period_adopted_h": 2.518248515824789
+    },
+    {
+      "number": 54005,
+      "input_period_h": 3.4972119025282353,
+      "period_adopted_h": 3.497313901503793
+    },
+    {
+      "number": 56658,
+      "input_period_h": 3.4742854247897377,
+      "period_adopted_h": 3.4786203890629737
+    },
+    {
+      "number": 72918,
+      "input_period_h": 6.133713875687646,
+      "period_adopted_h": 6.134446053984433
+    },
+    {
+      "number": 82547,
+      "input_period_h": 7.355289987025909,
+      "period_adopted_h": 7.356257008977073
+    },
+    {
+      "number": 84768,
+      "input_period_h": 3.5796933443423966,
+      "period_adopted_h": 3.579898564587863
+    },
+    {
+      "number": 97776,
+      "input_period_h": 3.522237734942415,
+      "period_adopted_h": 3.5222377330740224
+    },
+    {
+      "number": 105186,
+      "input_period_h": 5.2118833069670725,
+      "period_adopted_h": 5.2096503063708175
+    },
+    {
+      "number": 116513,
+      "input_period_h": 7.59189938624989,
+      "period_adopted_h": 7.593418657644858
+    },
+    {
+      "number": 145572,
+      "input_period_h": 3.024549621709724,
+      "period_adopted_h": 3.024549603857492
+    },
+    {
+      "number": 171725,
+      "input_period_h": 5.032472989669317,
+      "period_adopted_h": 5.032472990891574
+    },
+    {
+      "number": 172339,
+      "input_period_h": 2.7149190511280135,
+      "period_adopted_h": 2.7157183566292815
+    }
+  ]
+}

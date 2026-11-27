@@ -1,0 +1,333 @@
+[
+  {
+    "number": 7531,
+    "role": "main",
+    "panel": 1,
+    "colors": {
+      "2025-03-17": "#1f77b4",
+      "2025-03-18": "#ff7f0e",
+      "2025-03-19": "#2ca02c"
+    },
+    "period_h": 3.3371991307898172,
+    "points": 503,
+    "fitted_points": 502,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 7558,
+    "role": "main",
+    "panel": 2,
+    "colors": {
+      "2025-03-29": "#1f77b4",
+      "2025-03-30": "#ff7f0e",
+      "2025-03-31": "#2ca02c"
+    },
+    "period_h": 4.119248805482283,
+    "points": 392,
+    "fitted_points": 388,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 82547,
+    "role": "appendix",
+    "panel": 1,
+    "colors": {
+      "2024-11-29": "#1f77b4",
+      "2024-11-30": "#ff7f0e"
+    },
+    "period_h": 7.356257008977073,
+    "points": 394,
+    "fitted_points": 391,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 22542,
+    "role": "appendix",
+    "panel": 2,
+    "colors": {
+      "2025-02-25": "#1f77b4",
+      "2025-02-26": "#ff7f0e"
+    },
+    "period_h": 3.2524047281111104,
+    "points": 223,
+    "fitted_points": 221,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 97776,
+    "role": "appendix",
+    "panel": 3,
+    "colors": {
+      "2024-11-17": "#1f77b4",
+      "2024-11-19": "#ff7f0e",
+      "2024-11-20": "#2ca02c"
+    },
+    "period_h": 3.5222377330740224,
+    "points": 587,
+    "fitted_points": 587,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 4479,
+    "role": "appendix",
+    "panel": 4,
+    "colors": {
+      "2024-12-29": "#1f77b4",
+      "2024-12-30": "#ff7f0e",
+      "2024-12-31": "#2ca02c",
+      "2025-01-01": "#d62728",
+      "2025-01-02": "#9467bd",
+      "2025-01-03": "#8c564b",
+      "2025-01-04": "#e377c2",
+      "2025-01-06": "#7f7f7f"
+    },
+    "period_h": 2.890436437370203,
+    "points": 1454,
+    "fitted_points": 1453,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 171725,
+    "role": "appendix",
+    "panel": 5,
+    "colors": {
+      "2024-11-06": "#1f77b4",
+      "2024-11-07": "#ff7f0e"
+    },
+    "period_h": 5.032472990891574,
+    "points": 281,
+    "fitted_points": 281,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 116513,
+    "role": "appendix",
+    "panel": 6,
+    "colors": {
+      "2024-11-29": "#1f77b4",
+      "2024-11-30": "#ff7f0e",
+      "2024-12-02": "#2ca02c",
+      "2024-12-03": "#d62728",
+      "2024-12-04": "#9467bd",
+      "2024-12-05": "#8c564b",
+      "2024-12-08": "#e377c2"
+    },
+    "period_h": 7.593418657644858,
+    "points": 1179,
+    "fitted_points": 1167,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 72918,
+    "role": "appendix",
+    "panel": 7,
+    "colors": {
+      "2024-11-29": "#1f77b4",
+      "2024-11-30": "#ff7f0e",
+      "2024-12-02": "#2ca02c",
+      "2024-12-03": "#d62728",
+      "2024-12-04": "#9467bd",
+      "2024-12-05": "#8c564b",
+      "2024-12-06": "#e377c2",
+      "2024-12-08": "#7f7f7f"
+    },
+    "period_h": 6.134446053984433,
+    "points": 1447,
+    "fitted_points": 1441,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 105186,
+    "role": "appendix",
+    "panel": 8,
+    "colors": {
+      "2025-03-18": "#1f77b4",
+      "2025-03-19": "#ff7f0e",
+      "2025-03-21": "#2ca02c",
+      "2025-03-22": "#d62728"
+    },
+    "period_h": 5.2096503063708175,
+    "points": 430,
+    "fitted_points": 425,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 2175,
+    "role": "appendix",
+    "panel": 9,
+    "colors": {
+      "2025-01-19": "#1f77b4",
+      "2025-01-20": "#ff7f0e",
+      "2025-01-21": "#2ca02c",
+      "2025-01-22": "#d62728",
+      "2025-01-23": "#9467bd"
+    },
+    "period_h": 4.883445760204539,
+    "points": 717,
+    "fitted_points": 713,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 50292,
+    "role": "appendix",
+    "panel": 10,
+    "colors": {
+      "2024-11-19": "#1f77b4",
+      "2024-11-20": "#ff7f0e",
+      "2024-11-21": "#2ca02c"
+    },
+    "period_h": 2.518248515824789,
+    "points": 496,
+    "fitted_points": 495,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 54005,
+    "role": "appendix",
+    "panel": 11,
+    "colors": {
+      "2024-12-26": "#1f77b4",
+      "2024-12-28": "#ff7f0e",
+      "2024-12-29": "#2ca02c",
+      "2024-12-30": "#d62728",
+      "2024-12-31": "#9467bd"
+    },
+    "period_h": 3.497313901503793,
+    "points": 808,
+    "fitted_points": 806,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 84768,
+    "role": "appendix",
+    "panel": 12,
+    "colors": {
+      "2024-11-17": "#1f77b4",
+      "2024-11-20": "#ff7f0e",
+      "2024-11-21": "#2ca02c"
+    },
+    "period_h": 3.579898564587863,
+    "points": 439,
+    "fitted_points": 431,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 12148,
+    "role": "appendix",
+    "panel": 13,
+    "colors": {
+      "2024-11-20": "#1f77b4",
+      "2024-11-21": "#ff7f0e"
+    },
+    "period_h": 4.985495770474456,
+    "points": 457,
+    "fitted_points": 457,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 56658,
+    "role": "appendix",
+    "panel": 14,
+    "colors": {
+      "2024-11-20": "#1f77b4",
+      "2024-11-21": "#ff7f0e"
+    },
+    "period_h": 3.4786203890629737,
+    "points": 332,
+    "fitted_points": 326,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 145572,
+    "role": "appendix",
+    "panel": 15,
+    "colors": {
+      "2024-12-29": "#1f77b4",
+      "2024-12-31": "#ff7f0e"
+    },
+    "period_h": 3.024549603857492,
+    "points": 161,
+    "fitted_points": 161,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 32707,
+    "role": "appendix",
+    "panel": 16,
+    "colors": {
+      "2025-02-23": "#1f77b4",
+      "2025-02-24": "#ff7f0e",
+      "2025-02-25": "#2ca02c"
+    },
+    "period_h": 3.874040569986313,
+    "points": 515,
+    "fitted_points": 515,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 172339,
+    "role": "appendix",
+    "panel": 17,
+    "colors": {
+      "2024-12-05": "#1f77b4",
+      "2024-12-08": "#ff7f0e"
+    },
+    "period_h": 2.7157183566292815,
+    "points": 374,
+    "fitted_points": 372,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  },
+  {
+    "number": 30863,
+    "role": "appendix",
+    "panel": 18,
+    "colors": {
+      "2024-11-06": "#1f77b4",
+      "2024-11-07": "#ff7f0e"
+    },
+    "period_h": 3.543591473737575,
+    "points": 335,
+    "fitted_points": 333,
+    "period_status": "tentative",
+    "x_label": "Phase",
+    "y_label": "Magnitude (mag)"
+  }
+]

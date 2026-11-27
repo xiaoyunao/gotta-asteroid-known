@@ -1,0 +1,17 @@
+{
+  "input_hashes_checked": 194,
+  "objects": 97,
+  "fitted_points": 44111,
+  "cleaned_points": 44345,
+  "main_panels": 2,
+  "appendix_panels": 18,
+  "overlap": 0,
+  "new_local_intervals": 20,
+  "max_phase_difference": 2.853273173286652e-14,
+  "max_curve_difference_mag": 3.730349362740526e-14,
+  "max_rms_difference_mag": 5.10702591327572e-15,
+  "all_masks_preserved": true,
+  "all_non_lc_figures_and_statistics_tables_unchanged": true,
+  "missing_citations": [],
+  "unique_labels": true
+}

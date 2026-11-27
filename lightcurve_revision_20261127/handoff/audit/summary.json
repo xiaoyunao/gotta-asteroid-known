@@ -1,0 +1,169 @@
+{
+  "input_directory": "/workspace/scratch/1eec4bd93efc/period_review_20261127/input/period_delivery_20261127",
+  "results_rows": 97,
+  "unique_objects": 97,
+  "point_files": 97,
+  "curve_files": 97,
+  "grades": {
+    "A": 59,
+    "C": 26,
+    "B": 12
+  },
+  "scopes": {
+    "multi": 69,
+    "single": 28
+  },
+  "grade_group_counts": {
+    "near_2P0": {
+      "A": 32,
+      "B": 2,
+      "C": 3
+    },
+    "near_P0": {
+      "A": 27,
+      "B": 10,
+      "C": 23
+    }
+  },
+  "photometry": {
+    "apr": 38,
+    "psf": 30,
+    "kron": 29
+  },
+  "fit_orders": {
+    "2": 86,
+    "3": 8,
+    "4": 3
+  },
+  "cleaned_points": 44345,
+  "valid_points": 44345,
+  "fit_points": 44111,
+  "rejected_points": 234,
+  "objects_with_rejections": 61,
+  "invalid_errors": 0,
+  "duplicate_jd_rows": 0,
+  "duplicate_full_rows": 0,
+  "first_date": "2024-11-06",
+  "last_date": "2025-07-05",
+  "night_dates": 67,
+  "object_nights": 279,
+  "check_count": 3232,
+  "failed_check_count": 0,
+  "max_abs_model_error_mag": 6.394884621840902e-14,
+  "max_abs_phase_error": 5.684341886080802e-14,
+  "seven_audit_rows": 41,
+  "seven_audit_objects": 7,
+  "seven_audit_max_abs_numeric_difference": 3.5388358909926865e-15,
+  "reference_rows": 17,
+  "reference_near_one_to_one": 6,
+  "reference_near_one_to_two": 1,
+  "verification_status": {
+    "selected": 97
+  },
+  "nonempty_verification_reasons": 0,
+  "new_period_uncertainty_fields": [],
+  "original_period_error_nonnull": {
+    "low": 96,
+    "high": 90
+  },
+  "points_schema": [
+    "observation_date",
+    "JD_emit",
+    "mag",
+    "mag_err",
+    "number",
+    "name",
+    "photometry",
+    "verified_period_h",
+    "relative_time_days",
+    "phase",
+    "half_cycle",
+    "phase_within_half",
+    "cycle",
+    "valid_for_fit",
+    "in_fit",
+    "model_mag",
+    "residual_mag"
+  ],
+  "requested_metadata_absent_exact_names": [
+    "airmass",
+    "band",
+    "delta_au",
+    "exposure_id",
+    "filter",
+    "instrument",
+    "original_JD",
+    "phase_angle",
+    "r_au",
+    "telescope",
+    "time_scale"
+  ],
+  "grade_is_not_physical_validation": true,
+  "reference_values_not_externally_verified": true,
+  "lono_definition": "Mean of per-night unweighted RMS; weighted harmonic regression; fixed trial period. Night-centered variant estimates a per-night offset including on the held-out night. No training-only period optimization.",
+  "half_fields_population": "valid_for_fit points before final clipping; max phase gap uses in_fit points",
+  "coverage_definition": "Sum of each valid night max(time)-min(time), divided by selected period; includes intranight gaps and is not a unique-phase fraction.",
+  "manual_grade_upgrades": 9,
+  "grade_A_single_night_objects": [
+    22623,
+    258390
+  ],
+  "model_extrema_counts_by_grade": {
+    "1": {
+      "A": 15,
+      "B": 4,
+      "C": 13
+    },
+    "2": {
+      "A": 41,
+      "B": 8,
+      "C": 8
+    },
+    "3": {
+      "A": 2,
+      "B": 0,
+      "C": 4
+    },
+    "4": {
+      "A": 1,
+      "B": 0,
+      "C": 1
+    }
+  },
+  "scope_by_grade": {
+    "multi": {
+      "A": 57,
+      "B": 5,
+      "C": 7
+    },
+    "single": {
+      "A": 2,
+      "B": 7,
+      "C": 19
+    }
+  },
+  "grade_B_three_or_more_choices_but_fewer_than_three_nights": [
+    37712,
+    51965,
+    111483,
+    6917
+  ],
+  "grade_B_group_support_metrics_missing": [
+    14337,
+    71179,
+    79015,
+    16884,
+    59103
+  ],
+  "gotta_identity_overlap": {
+    "mask_source": "/workspace/scratch/1eec4bd93efc/period_review_20261127/previous_manuscript/source/analysis/selection_mask.csv.gz",
+    "accepted_mask_rows": 55767,
+    "mask_unique_query_ids": 15957,
+    "overlap_objects": 27,
+    "same_date_objects": [
+      7531,
+      214386
+    ],
+    "note": "Direct numeric query_id identity and calendar date only; no inference that supplied fits include any GOTTA exposure."
+  }
+}

@@ -1,5 +1,7 @@
 # gotta_asteroid_1
 
+最新论文工作稿：[`lightcurve_revision_20261127/`](lightcurve_revision_20261127/README.md)，包含97源光变候选、清稿/累计蓝色粗体PDF及复核记录（2026-11-27）。
+
 GOTTA asteroid processing workspace.
 
 This repository collects the useful known-asteroid processing and plotting

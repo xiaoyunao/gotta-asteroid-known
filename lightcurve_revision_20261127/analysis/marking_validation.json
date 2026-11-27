@@ -1,0 +1,8 @@
+{
+  "baseline": "d6c9ca4",
+  "previous_markup_preserved": true,
+  "new_marked_lines": 23,
+  "clean_equivalence": true,
+  "table_equivalence": "exact for non-LC tables; whitespace-normalized for new table",
+  "baseline_diff": "analysis/from_submission.diff"
+}

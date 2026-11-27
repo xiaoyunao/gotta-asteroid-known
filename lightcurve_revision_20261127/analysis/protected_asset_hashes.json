@@ -1,0 +1,14 @@
+{
+  "figures/motion_geometry.pdf": "2ba969fd8264bddfbaeb302d1d7f4d5490b357769a62461fbb8e3210cd4ca5c8",
+  "figures/sitian_pilot_asteroid_statistics.pdf": "61c6a1cbb32a3147e39781c2847abcecc9456c5647b2a3d266643db11d7408ca",
+  "figures/asteroid_orbits.pdf": "985383dcea034d3c6c5b5f3175f79a2a07b0a95e8986654b162a57460e7feb40",
+  "figures/flowchart.pdf": "4ddd7ea7c2fba167aabc00a985e219707abd81f2893d40fa8b32115c4a496431",
+  "figures/photometric_statistics.pdf": "f3811d3535ff4b89b26737160623f56590500be7175b236ebc22ab1dbada8c61",
+  "figures/temporal_sampling.pdf": "155422abc8dc3a255b1e4ce6c2653cc296585d9a4c02d635c555ecca90650980",
+  "figures/astrometric_residuals.pdf": "e746d3e857d9f0593f13caf083828f951049d6ecd0ab2bc7377cae51d32964cd",
+  "figures/gotta_ecliptic_healpix_nside64.pdf": "1b1250dce6b66b7900ea0e9ee62b77995021d799a896f9360bcb5a2b78a7b57d",
+  "figures/separation_vs_rate.pdf": "c7c80124cd3605f5eb4b944e9d0c46f1e3ea2ad6994dfda3ad8deef818d88228",
+  "tables/overall_statistics.tex": "ba8932da8f47e536f5947be0d1f5a29666c21f084824124b80b9727105f0dd66",
+  "tables/orbit_class_statistics.tex": "d2027aff3e14c249233a192ab1f3ce6dc5e596c9108debaacde44dcb66d872c1",
+  "tables/most_observed_objects.tex": "f47ce33bd87b3f35d610d46d6534ac71917588bcd5ad738e7586dd16eb7c6e1a"
+}

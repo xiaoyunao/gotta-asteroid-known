@@ -1,5 +1,14 @@
 # PLAN
 
+## Current objective — 2026-11-27
+
+最新工作稿位于lightcurve_revision_20261127；使用交接包11月26日清稿和累计标记继续，已接入97源逐点数据。
+
+- Milestones: 定向候选复核、新局部周期区间、97源全表、正文2例+附录18例、清稿/累计标记稿及编译视觉检查完成；按用户请求交付并推GitHub。
+- Validation: 两稿各23页，无undefined/overfull；数值产品同源，原1 arcsec主统计和非LC图表不变。
+- Decisions: 用户不补来源/上游信息，使用中性示例描述；保守保留候选口径，不按ABC自动确定物理自转周期。
+- Next steps: 审阅重点谐波/混叠竞争解释与候选展示；保留旧revise1及早期工作区作为历史。
+
 ## Current objective — 2026-11-26
 
 按用户要求将本轮 revise1 完整交付推送到 GitHub main，包括最终 PDF 和源码 ZIP。

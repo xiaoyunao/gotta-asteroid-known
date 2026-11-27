@@ -1,5 +1,16 @@
 # WORKLOG
 
+## 2026-11-27
+
+- task: 使用最新交接包11月26日工作稿继续97源光变返修，并按用户请求推GitHub（覆盖附件旧不推送条款）。
+- files_changed: 新建lightcurve_revision_20261127，保留原始逐点/代码/审核、清稿及累计标记稿、97源表/CSV、2+18例图、最终点/曲线和独立复现程序；root README增加最新稿入口。
+- decisions: 作者不补充仪器/上游改正/参考出处，且不希望主线展开；正文采用中性时序示例，不推断GOTTA联合参与。候选与物理定解分开，未按ABC自动升级。
+- computations: 30目标4998留夜比较行（4126评分，840训练夜不足，32训练相位缺口）；292原峰+182最终峰嵌套测试；20新局部条件区间；97源保留candidate状态，重点冲突和依据逐项记录。
+- validation: 97目标/44345cleaned/44111in_fit；194输入点/曲线哈希不变；相位/曲线/RMS/区间独立复算通过；主样本及非LC图表SHA不变。清稿和标记稿各23页，Tectonic无undefined/overfull，全部页面渲染检查；累计蓝色粗体剥除后与清稿一致。
+- deliverables: lightcurve_revision_20261127/output/manuscript_clean.pdf、manuscript_marked.pdf、GOTTA_lightcurve_revision_20261127_source.zip；REVISION_LOG及逐段CHANGES_DETAILED；paper_period_results/figure_selection和诊断CSV。
+- scope: 旧工作区未提交改动保留，不混入本轮提交；原revise1和之前GitHub稿保留可追溯。
+- next_step: 作者审阅当前候选目录及重点竞争解；若需唯一物理周期结论，应进一步记录消歧证据，不把局部小误差视作物理确认。
+
 ## 2026-11-26
 
 - task: 按用户要求将本轮 revise1 修改推送到 GitHub。

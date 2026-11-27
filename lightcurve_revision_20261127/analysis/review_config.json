@@ -1,0 +1,16 @@
+{
+  "candidate_neighborhood": "min(0.35/T_full, 0.24*nearest_seed_frequency_separation, 0.04*f)",
+  "seed_merge": "within 0.15/T_full; retain source labels",
+  "frequency_unit": "cycles/day",
+  "loss": "sum((m-model)/mag_err)^2",
+  "orders": [
+    2,
+    3,
+    4
+  ],
+  "clipping": "none; all delivered valid cleaned rows common across candidates",
+  "test_night_offset": "estimated on test only in conditional night-offset shape scenario",
+  "fold_ineligibility": "fewer than two training nights, rank/condition failure, training phase gap >0.5",
+  "supported_policy": "No automatic ABC/selected mapping. Physical interpretation requires separately documented evidence.",
+  "inputs_sha256": "224ff20626fffc477e01ecc408d3b78f97eff2c4eb9a9a8716f63313bcbbc9e7"
+}

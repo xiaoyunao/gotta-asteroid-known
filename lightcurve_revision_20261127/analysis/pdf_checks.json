@@ -1,0 +1,242 @@
+{
+  "clean": {
+    "pages": 23,
+    "page_colors": [
+      {
+        "page": 1,
+        "blue_chars": 0,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 2,
+        "blue_chars": 242,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 3,
+        "blue_chars": 238,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 4,
+        "blue_chars": 103,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 5,
+        "blue_chars": 8,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 6,
+        "blue_chars": 1,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 7,
+        "blue_chars": 133,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 8,
+        "blue_chars": 49,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 9,
+        "blue_chars": 1,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 10,
+        "blue_chars": 3,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 11,
+        "blue_chars": 4,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 12,
+        "blue_chars": 7,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 13,
+        "blue_chars": 3,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 14,
+        "blue_chars": 1,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 15,
+        "blue_chars": 0,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 16,
+        "blue_chars": 0,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 17,
+        "blue_chars": 158,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 18,
+        "blue_chars": 0,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 19,
+        "blue_chars": 0,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 20,
+        "blue_chars": 3,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 21,
+        "blue_chars": 3,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 22,
+        "blue_chars": 0,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 23,
+        "blue_chars": 46,
+        "blue_bold_chars": 0
+      }
+    ]
+  },
+  "marked": {
+    "pages": 23,
+    "page_colors": [
+      {
+        "page": 1,
+        "blue_chars": 417,
+        "blue_bold_chars": 417
+      },
+      {
+        "page": 2,
+        "blue_chars": 2596,
+        "blue_bold_chars": 2596
+      },
+      {
+        "page": 3,
+        "blue_chars": 3005,
+        "blue_bold_chars": 2985
+      },
+      {
+        "page": 4,
+        "blue_chars": 2723,
+        "blue_bold_chars": 2723
+      },
+      {
+        "page": 5,
+        "blue_chars": 1598,
+        "blue_bold_chars": 1598
+      },
+      {
+        "page": 6,
+        "blue_chars": 2312,
+        "blue_bold_chars": 2206
+      },
+      {
+        "page": 7,
+        "blue_chars": 472,
+        "blue_bold_chars": 446
+      },
+      {
+        "page": 8,
+        "blue_chars": 2665,
+        "blue_bold_chars": 2664
+      },
+      {
+        "page": 9,
+        "blue_chars": 2787,
+        "blue_bold_chars": 2787
+      },
+      {
+        "page": 10,
+        "blue_chars": 828,
+        "blue_bold_chars": 827
+      },
+      {
+        "page": 11,
+        "blue_chars": 877,
+        "blue_bold_chars": 877
+      },
+      {
+        "page": 12,
+        "blue_chars": 1361,
+        "blue_bold_chars": 1360
+      },
+      {
+        "page": 13,
+        "blue_chars": 905,
+        "blue_bold_chars": 905
+      },
+      {
+        "page": 14,
+        "blue_chars": 1516,
+        "blue_bold_chars": 1516
+      },
+      {
+        "page": 15,
+        "blue_chars": 1078,
+        "blue_bold_chars": 1078
+      },
+      {
+        "page": 16,
+        "blue_chars": 1674,
+        "blue_bold_chars": 1674
+      },
+      {
+        "page": 17,
+        "blue_chars": 158,
+        "blue_bold_chars": 0
+      },
+      {
+        "page": 18,
+        "blue_chars": 1526,
+        "blue_bold_chars": 1526
+      },
+      {
+        "page": 19,
+        "blue_chars": 1595,
+        "blue_bold_chars": 1595
+      },
+      {
+        "page": 20,
+        "blue_chars": 1872,
+        "blue_bold_chars": 1872
+      },
+      {
+        "page": 21,
+        "blue_chars": 425,
+        "blue_bold_chars": 425
+      },
+      {
+        "page": 22,
+        "blue_chars": 153,
+        "blue_bold_chars": 153
+      },
+      {
+        "page": 23,
+        "blue_chars": 318,
+        "blue_bold_chars": 272
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+previous_manuscript/
+handoff/manuscript_previous/
+handoff/original_delivery/
+**/__pycache__/
+output/rendered/
+output/*.aux
+output/*.out
+output/*.log
+clean_source/*.aux
+output/compile_local.pdf
+output/*.xdv
+output/*.synctex.gz
